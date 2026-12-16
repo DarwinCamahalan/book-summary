@@ -9,6 +9,9 @@
     "build": "vite build",
     "preview": "vite preview --port 3404"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
