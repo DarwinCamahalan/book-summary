@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 411" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <!-- The gold swoosh under the banner. Redrawn from the original banner-style.png so it
+       stays sharp at any width instead of stretching a 1920px raster. -->
+  <path fill="#e6b30a" d="M0 170C330 170 700 92 1070 44 1360 6 1660 0 1920 0v411H0z"/>
+</svg>
