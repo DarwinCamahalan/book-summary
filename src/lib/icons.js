@@ -1,14 +1,14 @@
 import {
   createIcons, Menu, X, Moon, Sun, Star, ArrowRight, ArrowUpRight, Mail, Phone, Check, CircleAlert,
   Users, ChartColumn, Rocket, Wallet, Briefcase, Timer, HeartPulse, MessagesSquare,
-  ListChecks, FileText, Scissors,
+  ListChecks, FileText, Scissors, Bookmark,
 } from "lucide";
 import { siGithub, siGoogleplay, siAppstore } from "simple-icons";
 
 const icons = {
   Menu, X, Moon, Sun, Star, ArrowRight, ArrowUpRight, Mail, Phone, Check, CircleAlert,
   Users, ChartColumn, Rocket, Wallet, Briefcase, Timer, HeartPulse, MessagesSquare,
-  ListChecks, FileText, Scissors,
+  ListChecks, FileText, Scissors, Bookmark,
 };
 
 /** Replaces every <i data-lucide="..."> under `root` with an inline SVG. */

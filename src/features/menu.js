@@ -19,7 +19,7 @@ export function initMenu() {
 
   openBtn.addEventListener("click", () => set(true));
   closeBtn.addEventListener("click", () => set(false));
-  panel.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  panel.addEventListener("click", (e) => { if (e.target.closest("a, [data-open]")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) set(false); });
   window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => { if (e.matches && !panel.hidden) set(false); });
 

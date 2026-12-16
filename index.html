@@ -35,7 +35,8 @@
       </nav>
       <div class="mt-auto flex flex-col gap-3 pt-12">
         <button type="button" data-theme-toggle class="btn btn-line"><i data-lucide="moon" class="size-5 dark:hidden"></i><i data-lucide="sun" class="hidden size-5 dark:block"></i> <span data-theme-text>Dark theme</span></button>
-        <button type="button" data-demo="Login is not available in this demo." class="btn btn-line">Login <i data-lucide="arrow-right" class="size-5"></i></button>
+        <button type="button" data-open="saved" class="btn btn-line"><i data-lucide="bookmark" class="size-5"></i> Saved guides <span data-saved-count hidden class="grid min-w-5 place-items-center rounded-full bg-gold-400 px-1 text-[0.7rem] font-bold leading-5 text-black">0</span></button>
+        <button type="button" data-auth-button data-open="login" class="btn btn-line"><span data-auth-label>Login</span> <i data-lucide="arrow-right" class="size-5"></i></button>
         <button type="button" data-goto-signup class="btn btn-gold">Sign up for free</button>
       </div>
     </div>
@@ -64,7 +65,11 @@
             <button type="button" data-theme-toggle class="grid size-11 place-items-center rounded-full transition hover:bg-gold-400/25" aria-label="Switch to dark theme" aria-pressed="false">
               <i data-lucide="moon" class="size-5 dark:hidden"></i><i data-lucide="sun" class="hidden size-5 dark:block"></i>
             </button>
-            <button type="button" data-demo="Login is not available in this demo." class="btn btn-line">Login <i data-lucide="arrow-right" class="size-4"></i></button>
+            <button type="button" data-saved-button data-open="saved" class="relative grid size-11 place-items-center rounded-full transition hover:bg-gold-400/25" aria-label="Saved guides, 0">
+              <i data-lucide="bookmark" class="size-5"></i><span data-saved-count hidden class="absolute right-0.5 top-0.5 grid min-w-5 place-items-center rounded-full bg-gold-400 px-1 text-[0.7rem] font-bold leading-5 text-black">0</span>
+            </button>
+            <span data-greeting hidden class="max-w-[9rem] truncate text-sm font-semibold"></span>
+            <button type="button" data-auth-button data-open="login" class="btn btn-line"><span data-auth-label>Login</span> <i data-lucide="arrow-right" class="size-4"></i></button>
             <button type="button" data-goto-signup class="btn btn-gold">Sign up for free</button>
           </div>
           <button id="menu-open" type="button" class="ml-auto grid size-11 place-items-center rounded-full border border-line md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu" class="size-6"></i></button>
@@ -152,20 +157,20 @@
             <div class="mt-12 text-center font-semibold" data-reveal>
               <p>and 20+ more categories.</p>
               <p class="text-muted">Explore all the categories you can learn from!</p>
-              <button type="button" data-demo="Category pages are not part of this demo." class="btn btn-line mt-7 border-gold-500 hover:border-gold-400 hover:bg-gold-400 hover:text-black">Explore More</button>
+              <button type="button" data-open="categories" class="btn btn-line mt-7 border-gold-500 hover:border-gold-400 hover:bg-gold-400 hover:text-black">Explore More</button>
             </div>
           </div>
         </section>
 
         <!-- App -->
-        <section class="overflow-hidden bg-[#0a0906] bg-[length:160px_160px] bg-repeat text-white" style="background-image: url(/assets/shelf-pattern.svg)" aria-labelledby="app-title">
+        <section class="overflow-hidden bg-black text-white" aria-labelledby="app-title">
           <div class="container-page grid items-end gap-10 pt-16 lg:grid-cols-2 lg:pt-24">
             <div class="pb-6 lg:pb-24" data-reveal>
               <h2 id="app-title" class="font-display text-4xl font-bold leading-[1.05] sm:text-5xl">Now available on <span class="block">Play Store &amp; App Store</span></h2>
               <p class="mt-6 max-w-lg text-lg text-white/85">Take the guides with you. Read the key points of any book on your phone, wherever you are.</p>
               <div class="mt-9 flex flex-wrap gap-3">
-                <button type="button" data-demo="The app is not available in this demo." class="btn bg-white px-6 text-black hover:bg-gold-400"><span data-brand="googleplay" data-size="size-5"></span> Play Store</button>
-                <button type="button" data-demo="The app is not available in this demo." class="btn bg-white px-6 text-black hover:bg-gold-400"><span data-brand="appstore" data-size="size-5"></span> App Store</button>
+                <button type="button" data-open="app:play-store" class="btn bg-white px-6 text-black hover:bg-gold-400"><span data-brand="googleplay" data-size="size-5"></span> Play Store</button>
+                <button type="button" data-open="app:app-store" class="btn bg-white px-6 text-black hover:bg-gold-400"><span data-brand="appstore" data-size="size-5"></span> App Store</button>
               </div>
             </div>
             <div class="flex justify-center lg:justify-end">
@@ -206,8 +211,8 @@
               <span class="text-[1.35rem] font-medium tracking-[0.2em]">BOOKSUMMARY</span>
             </a>
             <div class="flex flex-wrap gap-3">
-              <button type="button" data-demo="The app is not available in this demo." class="btn btn-dark px-6"><span data-brand="googleplay" data-size="size-5"></span> Play Store</button>
-              <button type="button" data-demo="The app is not available in this demo." class="btn btn-dark px-6"><span data-brand="appstore" data-size="size-5"></span> App Store</button>
+              <button type="button" data-open="app:play-store" class="btn btn-dark px-6"><span data-brand="googleplay" data-size="size-5"></span> Play Store</button>
+              <button type="button" data-open="app:app-store" class="btn btn-dark px-6"><span data-brand="appstore" data-size="size-5"></span> App Store</button>
             </div>
           </div>
           <div class="grid gap-10 border-b border-line py-12 sm:grid-cols-2 lg:grid-cols-[0.7fr_1.5fr_1fr_1.2fr]">
@@ -231,11 +236,18 @@
           </div>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 py-6 text-sm font-semibold">
             <p>Copyright &#169; 2024</p><span aria-hidden="true">&bull;</span><p>All Rights Reserved</p><span aria-hidden="true">&bull;</span>
-            <a href="#" class="hover:underline">Privacy</a><span aria-hidden="true">&bull;</span><a href="#" class="hover:underline">Terms</a>
+            <a href="#/privacy" class="hover:underline">Privacy</a><span aria-hidden="true">&bull;</span><a href="#/terms" class="hover:underline">Terms</a>
           </div>
         </div>
       </footer>
     </div>
+    <dialog id="dialog" aria-labelledby="dialog-title" class="sheet">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="dialog-title" tabindex="-1" class="text-2xl font-bold leading-tight sm:text-3xl"></h2>
+        <button id="dialog-close" type="button" class="grid size-11 shrink-0 place-items-center rounded-full border border-line transition hover:bg-gold-400/25" aria-label="Close"><i data-lucide="x" class="size-5"></i></button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

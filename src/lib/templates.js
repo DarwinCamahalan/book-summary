@@ -8,7 +8,7 @@ export const categoryButtons = () =>
     .map(
       (c) => `
     <li>
-      <button type="button" data-demo="Category pages are not part of this demo."
+      <button type="button" data-open="category:${c.slug}"
         class="category-chip group flex w-full items-center gap-4 rounded-full border border-line bg-surface px-5 py-4 text-left text-[0.95rem] font-semibold leading-tight transition hover:border-gold-500 hover:bg-gold-400/20">
         <span class="grid size-10 shrink-0 place-items-center rounded-full bg-gold-400 text-black"><i data-lucide="${c.icon}" class="size-5"></i></span>
         <span>${c.name}</span>
@@ -30,7 +30,7 @@ export const bookCards = () =>
       <div class="mt-5 flex items-center gap-0.5" role="img" aria-label="Rated 5 out of 5">${star.repeat(5)}</div>
       <h3 class="mt-3 font-display text-xl font-bold">${b.title}</h3>
       <p class="text-sm text-muted">${b.author}</p>
-      <button type="button" data-demo="Book pages are not part of this demo."
+      <button type="button" data-open="book:${b.slug}"
         class="mt-4 rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper transition hover:bg-gold-400 hover:text-black">
         Explore More<span class="sr-only">: ${b.title}</span>
       </button>
@@ -39,7 +39,7 @@ export const bookCards = () =>
     .join("");
 
 export const footerCategories = () =>
-  categories.map((c) => `<li><a href="#categories" class="footer-link">${c.name}</a></li>`).join("");
+  categories.map((c) => `<li><a href="#/category/${c.slug}" class="footer-link">${c.name}</a></li>`).join("");
 
 export const footerBooks = () =>
-  books.map((b) => `<li><a href="#books" class="footer-link">${b.title}</a></li>`).join("");
+  books.map((b) => `<li><a href="#/book/${b.slug}" class="footer-link">${b.title}</a></li>`).join("");

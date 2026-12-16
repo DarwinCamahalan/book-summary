@@ -1,11 +1,10 @@
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/hanken-grotesk";
 import "./styles/main.css";
 import { categoryButtons, bookCards, footerCategories, footerBooks } from "./lib/templates.js";
 import { renderIcons, brandIcon } from "./lib/icons.js";
 import { initTheme } from "./features/theme.js";
 import { initMenu } from "./features/menu.js";
-import { initToast } from "./features/toast.js";
+import { initDialogs } from "./features/dialogs.js";
+import { render as renderSession } from "./features/session.js";
 import { initNewsletter } from "./features/newsletter.js";
 import { initReveal } from "./features/reveal.js";
 
@@ -19,6 +18,7 @@ document.querySelectorAll("[data-brand]").forEach((el) => { el.innerHTML = brand
 renderIcons();
 initTheme();
 initMenu();
-initToast();
+renderSession();
+initDialogs();
 initNewsletter();
 initReveal();

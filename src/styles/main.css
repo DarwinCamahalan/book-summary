@@ -19,8 +19,9 @@
 }
 
 @theme inline {
-  --font-display: "Newsreader Variable", Georgia, serif;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  /* The original page used Tailwind's default sans stack, system fonts, for everything. */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: var(--font-sans);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -58,6 +59,12 @@
 
   .book-card:hover img { transform: translateY(-4px) rotate(-1deg); }
 
+  .sheet { @apply m-auto w-[calc(100%-2rem)] max-w-xl rounded-3xl border border-line bg-surface p-6 text-ink shadow-2xl sm:p-8; max-height: min(90svh, 46rem); overflow-y: auto; }
+  .sheet[open] { animation: sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sheet::backdrop { background: rgb(0 0 0 / 0.6); animation: fade-in 0.28s ease-out; }
+  #dialog-title:focus { outline: none; }
+  body:has(dialog[open]) { overflow: hidden; }
+
   #toast {
     @apply pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper opacity-0 shadow-xl transition duration-300;
   }
@@ -70,3 +77,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+@keyframes sheet-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

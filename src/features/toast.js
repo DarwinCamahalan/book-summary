@@ -1,14 +1,11 @@
 let timer;
 
-/** Buttons marked data-demo=\"...\" had no action in the original; they now say so instead of doing nothing. */
-export function initToast() {
+/** A short message at the bottom of the screen, announced politely to screen readers. */
+export function showToast(text) {
   const el = document.getElementById("toast");
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-demo]");
-    if (!btn) return;
-    el.textContent = btn.dataset.demo;
-    el.classList.add("is-visible");
-    clearTimeout(timer);
-    timer = setTimeout(() => el.classList.remove("is-visible"), 3200);
-  });
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add("is-visible");
+  clearTimeout(timer);
+  timer = setTimeout(() => el.classList.remove("is-visible"), 3200);
 }
