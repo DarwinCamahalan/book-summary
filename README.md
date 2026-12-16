@@ -1,13 +1,55 @@
-## Main Banner
-![image](https://github.com/DarwinCamahalan/junior-webdev-application-july-2024-digitalcart/assets/120079195/7b4d92dc-2416-40f3-8953-c2eefe471527)
-## Other Sections
-![image](https://github.com/DarwinCamahalan/junior-webdev-application-july-2024-digitalcart/assets/120079195/c9832923-b6af-4d9d-95f5-4e966f4dcb88)
-![image](https://github.com/DarwinCamahalan/junior-webdev-application-july-2024-digitalcart/assets/120079195/df172818-e2db-4462-88f8-3f483f19cdbf)
-![image](https://github.com/DarwinCamahalan/junior-webdev-application-july-2024-digitalcart/assets/120079195/652ede04-074e-4fe6-a2c2-6ddb7fb16866)
-![image](https://github.com/DarwinCamahalan/junior-webdev-application-july-2024-digitalcart/assets/120079195/4ec5fa41-75d7-4b92-9576-6f58557fdb17)
-![image](https://github.com/DarwinCamahalan/junior-webdev-application-july-2024-digitalcart/assets/120079195/f9945d52-ded2-41a5-8935-4be958f60cac)
+# BookSummary
 
+A marketing site for a book summary service: the landing page, the catalogue of guides, and the
+sign-up flow around them. It is a front-end demo, and it says so wherever something would
+normally reach a server.
 
+The site was rebuilt in December 2026.
 
+---
 
+### The landing page
 
+![Hero](docs/screenshots/hero.jpg)
+
+![Why the guides are worth reading](docs/screenshots/why.jpg)
+
+![Categories](docs/screenshots/categories.jpg)
+
+---
+
+### The catalogue
+
+A category opens into the guides in it. The demo carries one sample catalogue, so every category
+lists the same four.
+
+![A category](docs/screenshots/category.jpg)
+
+A guide, with a free sample or a place on the reading list.
+
+![A guide](docs/screenshots/book.jpg)
+
+Saved guides are kept in the browser, on that device only.
+
+![Saved guides](docs/screenshots/saved.jpg)
+
+---
+
+### Signing up
+
+The app is not published, so the Play Store panel takes an email instead and the browser
+remembers it.
+
+![The app section](docs/screenshots/app.jpg)
+
+![The Play Store panel](docs/screenshots/waitlist.jpg)
+
+Nothing is sent or checked at the log in, and the dialog says so.
+
+![Log in](docs/screenshots/login.jpg)
+
+---
+
+### Dark theme
+
+![Dark theme](docs/screenshots/dark.jpg)
